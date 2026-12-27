@@ -188,6 +188,20 @@ Before launch, replace `https://rohaspa.com/` in `index.html`, `public/robots.tx
 
 ---
 
+## Deploy on Vercel
+
+The code is in the public GitHub repo **<https://github.com/Dan12-dev-ai/roha-weyba-spa>** (branch `main`). Vercel builds it as a static Vite site, so no server, database or environment variables are needed.
+
+1. Sign in at **<https://vercel.com/new>** with the GitHub account `Dan12-dev-ai`.
+2. Find `roha-weyba-spa` in the list and click **Import**.
+3. Keep the detected settings: Framework Preset **Vite**, Build Command `npm run build`, Output Directory `dist`.
+4. Click **Deploy**. The first build takes about one minute.
+5. Open **Settings → Domains** to add a custom domain, then replace `https://rohaspa.com/` in `index.html`, `public/robots.txt` and `public/sitemap.xml` with that domain and push again.
+
+Every later push to `main` deploys the site again automatically.
+
+---
+
 ## Editing content
 
 - **Copy, prices, durations, nav, contact details, service options:** `src/lib/data.ts`.
