@@ -1,0 +1,40 @@
+/* ==========================================================================
+   Roha design tokens
+   Keep in sync with tailwind.config.ts.
+   ========================================================================== */
+:root {
+  /* Palette */
+  --roha-forest-950: #071511;
+  --roha-forest-900: #0c211b;
+  --roha-forest-800: #123027;
+  --roha-forest-700: #1a4034;
+  --roha-forest-600: #275445;
+
+  --roha-stone: #d6c7b2;
+  --roha-stone-light: #e9dfcf;
+  --roha-stone-dark: #a9967c;
+
+  --roha-gold: #c9a66b;
+  --roha-gold-light: #e3c894;
+  --roha-gold-deep: #9a7a46;
+
+  --roha-ivory: #f4efe5;
+  --roha-ivory-soft: #fbf8f2;
+  --roha-ivory-deep: #e8e0d2;
+  --roha-charcoal: #121917;
+  --roha-mist: #a8b9b6;
+  --roha-tide: #6f8c8a;
+
+  /* Type */
+  --roha-font-serif: 'Noto Serif Ethiopic', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --roha-font-sans: 'Noto Sans Ethiopic', 'Manrope', system-ui, -apple-system, sans-serif;
+
+  /* Motion */
+  --roha-ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --roha-ease-liquid: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Layout */
+  --roha-nav-height: 88px;
+  --roha-gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --roha-section-y: clamp(6rem, 12vw, 11rem);
+}

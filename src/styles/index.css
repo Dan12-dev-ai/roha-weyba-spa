@@ -1,0 +1,445 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+@layer base {
+  * {
+    @apply border-white/10;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto;
+    scrollbar-color: var(--roha-gold-deep) var(--roha-forest-950);
+    scrollbar-width: thin;
+  }
+
+  body {
+    @apply bg-forest-950 font-sans text-ivory antialiased;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    font-feature-settings: 'ss01' on, 'cv11' on;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: rgba(201, 166, 107, 0.35);
+    color: var(--roha-ivory-soft);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--roha-gold-light);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img {
+    display: block;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  select option {
+    background: #0c211b;
+    color: #f4efe5;
+  }
+
+  section[id] {
+    scroll-margin-top: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Lenis
+   -------------------------------------------------------------------------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Custom cursor: only hide the native cursor when a fine pointer is present
+   and our custom cursor has mounted.
+   -------------------------------------------------------------------------- */
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role='button'] {
+    cursor: none;
+  }
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea {
+    cursor: text;
+  }
+  html.has-custom-cursor select {
+    cursor: pointer;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Typography helpers
+   -------------------------------------------------------------------------- */
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-sans text-[11px] font-medium sm:text-[12px];
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+  }
+
+  .eyebrow-line::before {
+    content: '';
+    display: inline-block;
+    width: 2.25rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.55;
+  }
+
+  .display-hero {
+    font-family: var(--roha-font-serif);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+
+  .display-section {
+    font-family: var(--roha-font-serif);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .text-gold-gradient {
+    background: linear-gradient(100deg, #d3ae6f 0%, #f8e7c0 42%, #e6c78d 68%, #c0995a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-ivory-gradient {
+    background: linear-gradient(180deg, #fbf8f2 0%, #e8e0d2 55%, rgba(232, 224, 210, 0.55) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Quiet underline that draws in from the left on hover. */
+  .link-quiet {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 2px;
+  }
+  .link-quiet::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    opacity: 0.35;
+    transform: scaleX(0.35);
+    transform-origin: left;
+    transition: transform 0.7s var(--roha-ease-silk), opacity 0.5s ease;
+  }
+  .link-quiet:hover::after,
+  .link-quiet[data-active='true']::after {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+
+  /* Primary CTA — a solid gold pill with a slow light sweep on hover. */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full px-7 py-3.5 text-[11px] font-semibold uppercase tracking-wide2 text-forest-950 transition-colors duration-500 disabled:cursor-not-allowed disabled:opacity-50 sm:px-8 sm:py-4 sm:text-xs;
+    background: linear-gradient(110deg, #b79154 0%, #e0c48f 50%, #b79154 100%);
+    background-size: 200% 100%;
+    background-position: 0% 0%;
+    transition: background-position 0.9s var(--roha-ease-silk), box-shadow 0.6s ease, transform 0.6s var(--roha-ease-silk);
+    box-shadow: 0 10px 40px -12px rgba(201, 166, 107, 0.55);
+  }
+  .btn-primary:hover {
+    background-position: 100% 0%;
+    box-shadow: 0 14px 48px -10px rgba(201, 166, 107, 0.7);
+  }
+
+  /* Amharic has no upper or lower case. Keep button text natural and only
+     lightly tracked so Ethiopic glyph clusters stay joined. */
+  .btn-primary,
+  .btn-ghost,
+  .btn-dark {
+    text-transform: none;
+    letter-spacing: 0.03em;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  /* Secondary CTA — hairline outline that fills softly on hover. */
+  .btn-ghost {
+    @apply relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full border px-7 py-3.5 text-[11px] font-medium uppercase tracking-wide2 text-ivory transition-colors duration-500 sm:px-8 sm:py-4 sm:text-xs;
+    border-color: rgba(244, 239, 229, 0.28);
+    background: rgba(7, 21, 17, 0.18);
+    backdrop-filter: blur(10px);
+  }
+  .btn-ghost::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: rgba(244, 239, 229, 0.92);
+    transform: translateY(102%);
+    transition: transform 0.75s var(--roha-ease-silk);
+    z-index: 0;
+  }
+  .btn-ghost:hover {
+    @apply text-forest-950;
+    border-color: rgba(244, 239, 229, 0.9);
+  }
+  .btn-ghost:hover::before {
+    transform: translateY(0);
+  }
+  .btn-ghost > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-dark {
+    @apply relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full px-7 py-3.5 text-[11px] font-semibold uppercase tracking-wide2 text-ivory transition-colors duration-500 sm:px-8 sm:py-4 sm:text-xs;
+    background: var(--roha-forest-900);
+  }
+  .btn-dark::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: linear-gradient(110deg, #1a4034, #275445);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .btn-dark:hover::before {
+    opacity: 1;
+  }
+  .btn-dark > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Glass card used on dark sections */
+  .glass-dark {
+    background: linear-gradient(150deg, rgba(244, 239, 229, 0.075), rgba(244, 239, 229, 0.02));
+    border: 1px solid rgba(244, 239, 229, 0.12);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .glass-gold {
+    background: linear-gradient(150deg, rgba(201, 166, 107, 0.14), rgba(201, 166, 107, 0.03));
+    border: 1px solid rgba(201, 166, 107, 0.28);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  /* Arched alcove for the 3D ritual previews */
+  .arch {
+    border-radius: 48% 48% 3px 3px / 30% 30% 3px 3px;
+  }
+
+  .arch-soft {
+    border-radius: 999px 999px 3px 3px;
+  }
+
+  /* Form fields on the dark reservation panel */
+  .field-label {
+    @apply mb-2 block text-[11px] font-medium text-ivory/50;
+    letter-spacing: 0.06em;
+  }
+
+  .field-input {
+    @apply w-full rounded-none border-0 border-b bg-transparent px-0 py-3 font-serif text-lg text-ivory placeholder:text-ivory/25 transition-colors duration-500 focus:outline-none focus:ring-0;
+    border-color: rgba(244, 239, 229, 0.16);
+  }
+  .field-input:hover {
+    border-color: rgba(244, 239, 229, 0.32);
+  }
+  .field-input:focus {
+    border-color: var(--roha-gold);
+    box-shadow: 0 1px 0 0 var(--roha-gold);
+  }
+  .field-input:focus-visible {
+    outline: none;
+  }
+  .field-input option {
+    background: #0c211b;
+  }
+
+  .field-textarea {
+    resize: none;
+    min-height: 5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Utilities
+   -------------------------------------------------------------------------- */
+@layer utilities {
+  .writing-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .safe-pb {
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+
+  .text-shadow-deep {
+    text-shadow: 0 2px 30px rgba(7, 21, 17, 0.55), 0 1px 2px rgba(7, 21, 17, 0.4);
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  }
+
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Global film grain. The WebGL hero has its own shader noise; this layer
+   unifies the rest of the page with a very quiet, living texture.
+   -------------------------------------------------------------------------- */
+.grain-overlay {
+  position: fixed;
+  inset: -60%;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 9s steps(6) infinite;
+  will-change: transform;
+}
+
+@keyframes grain-shift {
+  0% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-4%, 3%, 0); }
+  40% { transform: translate3d(3%, -5%, 0); }
+  60% { transform: translate3d(-2%, 4%, 0); }
+  80% { transform: translate3d(5%, 2%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes slow-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slow-spin-reverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes soft-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.08); }
+}
+
+@keyframes drift-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes scroll-line {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 38s linear infinite;
+}
+.animate-slow-spin-reverse {
+  animation: slow-spin-reverse 52s linear infinite;
+}
+.animate-soft-pulse {
+  animation: soft-pulse 3.6s ease-in-out infinite;
+}
+.animate-drift-y {
+  animation: drift-y 7s ease-in-out infinite;
+}
+.animate-scroll-line {
+  animation: scroll-line 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+
+/* Skeleton shimmer used behind loading imagery and canvas previews */
+.skeleton-shimmer {
+  background: linear-gradient(
+    100deg,
+    rgba(18, 48, 39, 0.55) 20%,
+    rgba(201, 166, 107, 0.18) 40%,
+    rgba(18, 48, 39, 0.55) 60%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+  .grain-overlay {
+    animation: none;
+    inset: 0;
+  }
+  .animate-scroll-line {
+    animation: none;
+    transform: scaleY(1);
+  }
+}
